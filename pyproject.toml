@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "langchain-nobulex"
 version = "0.1.0"
-description = "LangChain compliance middleware with hash-chained audit trails for EU AI Act readiness"
+description = "Prior direction, kept rather than deleted, see nobulex-registry and nobulex.com. LangChain compliance middleware with hash-chained audit trails for EU AI Act readiness"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
