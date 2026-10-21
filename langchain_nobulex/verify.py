@@ -1,4 +1,4 @@
-"""Independent verification of hash-chained audit logs."""
+"""Check internal hash linkage in a supplied audit log."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from langchain_nobulex.audit import GENESIS_HASH, AuditEntry, _compute_hash
 
 
 def verify(audit_log: list[dict[str, Any]] | list[AuditEntry]) -> bool:
-    """Verify the integrity of a hash-chained audit log.
+    """Check the internal consistency of a supplied hash-chained audit log.
 
     Recomputes every hash from scratch and checks that:
     1. Each entry's hash matches its recomputed value
@@ -19,7 +19,10 @@ def verify(audit_log: list[dict[str, Any]] | list[AuditEntry]) -> bool:
         audit_log: List of audit entries (dicts or AuditEntry objects).
 
     Returns:
-        True if the chain is valid, False if tampered.
+        True if the supplied entries link consistently, False otherwise.
+
+    This does not establish that every action was recorded or that the operator
+    did not replace the entire chain. That requires an independent checkpoint.
     """
     if not audit_log:
         return True

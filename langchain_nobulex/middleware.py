@@ -73,7 +73,7 @@ class NobulexComplianceMiddleware(AgentMiddleware):
         return state
 
     def get_audit_log(self) -> list[dict[str, Any]]:
-        """Export the full tamper-proof audit chain."""
+        """Export the locally recorded hash-linked entries."""
         return self.audit.export_dicts()
 
     def get_audit_log_json(self) -> str:

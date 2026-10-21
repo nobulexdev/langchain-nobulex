@@ -1,4 +1,4 @@
-"""Hash-chained audit log for tamper-proof action recording."""
+"""Local hash-linked action log; completeness and custody are not verified."""
 
 from __future__ import annotations
 
@@ -46,7 +46,7 @@ GENESIS_HASH = hashlib.sha256(b"").hexdigest()
 
 
 class AuditLog:
-    """Hash-chained audit log providing tamper-proof action recording."""
+    """Hash-linked log whose entries can be checked for internal consistency."""
 
     def __init__(self) -> None:
         self._entries: list[AuditEntry] = []

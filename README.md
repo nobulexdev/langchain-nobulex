@@ -1,14 +1,14 @@
-> **Prior direction, kept rather than deleted.** Nobulex is now the independent reliability registry for agent tools: [nobulex-registry](https://github.com/arian-gogani/nobulex-registry) and [nobulex.com](https://nobulex.com). This repository is from the covenant and receipts era of the same name. Nothing below is retracted. It is simply not what is being built now.
+> **Historical, unmaintained package. Do not install for new work.** Nobulex's current focus is [billing accuracy](https://github.com/arian-gogani/nobulex/blob/main/docs/CURRENT-IDEA.md). This LangChain middleware is from an earlier direction. The published 0.1.0 description and this README claimed a tamper resistant record of all actions and EU AI Act readiness. Those claims are withdrawn: a locally controlled hash chain does not establish that every action was logged, prevent the operator from rewriting the chain, or establish compliance. The PyPI release metadata still contains the old wording and needs a separate correction in the PyPI account.
 
 ---
 
 # langchain-nobulex
 
-Compliance middleware for LangChain agents with hash-chained audit trails.
+Earlier LangChain middleware experiment with a local hash-linked action log.
 
-Enforce covenant rules on agent tool calls, block forbidden actions, and maintain a tamper-proof audit log — ready for **EU AI Act** compliance requirements.
+The code below is preserved for historical inspection. Its current LangChain compatibility and completeness of tool-call coverage have not been reverified.
 
-## Installation
+## Historical installation, not recommended for new work
 
 ```bash
 pip install langchain-nobulex
@@ -45,13 +45,13 @@ agent = create_agent(
 3. Blocks forbidden actions before they execute
 4. Logs every action (allowed and blocked) in a SHA-256 hash-chained audit trail
 
-**Verify integrity** independently:
+**Check internal hash links** in a supplied log:
 
 ```python
 from langchain_nobulex import verify
 
 log = agent.get_audit_log()
-assert verify(log)  # True if chain is intact, False if tampered
+assert verify(log)  # Checks internal consistency of the supplied entries only.
 ```
 
 ## Audit Trail
@@ -68,16 +68,11 @@ Every entry in the audit log contains:
 | `prev_hash` | SHA-256 hash of the previous entry |
 | `hash` | SHA-256 hash of this entry |
 
-Each hash links to the previous entry, forming a tamper-evident chain. Use `verify()` to independently validate the entire chain.
+Each hash links to the previous entry. `verify()` checks the supplied entries against one another. Without an independently retained checkpoint, the log's operator can replace the whole chain, and missing actions are invisible to this check.
 
-## EU AI Act Compliance
+## Earlier compliance claims withdrawn
 
-This middleware supports EU AI Act (Regulation 2024/1689) requirements for high-risk AI systems:
-
-- **Article 14 — Human oversight**: Rules let operators define boundaries before deployment
-- **Article 12 — Record-keeping**: Hash-chained audit logs provide tamper-proof records of all AI actions
-- **Article 9 — Risk management**: Forbidden rules act as runtime guardrails against identified risks
-- **Independent verification**: The `verify()` function enables third-party audit of the action log
+Version 0.1.0 was described as ready for EU AI Act requirements. No assessment in this repository establishes that. `verify()` checks hash linkage over a supplied log; it does not establish log completeness, independent custody, or regulatory compliance.
 
 ## API Reference
 
